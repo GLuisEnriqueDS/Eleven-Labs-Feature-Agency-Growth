@@ -1,0 +1,40 @@
+{
+  "type": "webhook",
+  "name": "get_policy",
+  "description": "Use this tool at the beginning of the call, right after the customer agrees to continue, to retrieve the current active policy data (zip_code, state, address, annual_income, household_size).",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://quartet-valuables-amicably.ngrok-free.dev/get_policy",
+    "method": "GET",
+    "path_params_schema": [],
+    "query_params_schema": [
+      {
+        "id": "customer_id",
+        "type": "number",
+        "value_type": "llm_prompt",
+        "description": "Numeric customer ID to look up",
+        "dynamic_variable": "",
+        "constant_value": "",
+        "enum": null,
+        "is_system_provided": false,
+        "required": true
+      }
+    ],
+    "request_body_schema": null,
+    "request_headers": [],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

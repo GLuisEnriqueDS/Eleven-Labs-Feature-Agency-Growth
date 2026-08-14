@@ -1,0 +1,20 @@
+python -c "import sqlite3; [print(r) for r in sqlite3.connect('db/customers.db').execute('SELECT * FROM customer_policy')]"
+python -c "import sqlite3; [print(r) for r in sqlite3.connect('db/customers.db').execute('SELECT * FROM customer_policy_updated')]"
+python -c "import sqlite3; [print(r) for r in sqlite3.connect('db/customers.db').execute('SELECT * FROM call_log')]"
+
+"""
+Simula el CRM disparando una llamada outbound a un cliente específico.
+
+Uso:
+    python simulate_crm.py --customer_id 2 --channel chat
+    python simulate_crm.py --customer_id 2 --channel voz
+    python simulate_crm.py --customer_id 2 --channel twilio
+    python simulate_crm.py --customer_id 2              (voz por defecto)
+"""
+
+uvicorn app:app --reload
+ngrok http 8000
+
+netstat -ano | findstr :8000
+taskkill /PID 31848 /F
+taskkill /F /IM python.exe

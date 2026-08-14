@@ -1,0 +1,33 @@
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Credenciales de servicio (Vertex AI, GCP, etc.)
+*service*key*.json
+*credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Base de datos local
+db/*.db
+db/*.sqlite3
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Notas
+.notes/
+notes.txt

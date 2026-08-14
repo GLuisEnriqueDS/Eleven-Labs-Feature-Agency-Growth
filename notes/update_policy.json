@@ -1,0 +1,102 @@
+{
+  "type": "webhook",
+  "name": "update_policy",
+  "description": "Use this tool at the end of the call, only if the customer confirmed at least one change to zip_code, state, address, annual_income or household_size. This creates/updates a draft policy with the confirmed changes, never modifying the active policy directly.",
+  "disable_interruptions": false,
+  "force_pre_tool_speech": false,
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "tool_error_handling_mode": "auto",
+  "execution_mode": "immediate",
+  "api_schema": {
+    "url": "https://quartet-valuables-amicably.ngrok-free.dev/update_policy",
+    "method": "POST",
+    "path_params_schema": [],
+    "query_params_schema": [],
+    "request_body_schema": {
+      "id": "body",
+      "type": "object",
+      "description": "Policy fields confirmed by the customer to update in the draft policy",
+      "properties": [
+        {
+          "id": "customer_id",
+          "type": "number",
+          "value_type": "llm_prompt",
+          "description": "Numeric customer ID provided by the system to identify the policy",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": true
+        },
+        {
+          "id": "zip_code",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Updated ZIP code, only if the customer confirmed a change",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        },
+        {
+          "id": "state",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Updated state of residence, only if the customer confirmed a change",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        },
+        {
+          "id": "address",
+          "type": "string",
+          "value_type": "llm_prompt",
+          "description": "Updated address, only if the customer confirmed a change",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        },
+        {
+          "id": "annual_income",
+          "type": "number",
+          "value_type": "llm_prompt",
+          "description": "Updated estimated annual income, only if the customer confirmed a change",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        },
+        {
+          "id": "household_size",
+          "type": "number",
+          "value_type": "llm_prompt",
+          "description": "Updated number of dependents including the customer, only if the customer confirmed a change",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "enum": null,
+          "is_system_provided": false,
+          "required": false
+        }
+      ],
+      "required": false,
+      "value_type": "llm_prompt"
+    },
+    "request_headers": [],
+    "content_type": "application/json",
+    "auth_connection": null
+  },
+  "assignments": [],
+  "response_timeout_secs": 20,
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}
